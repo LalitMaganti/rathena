@@ -105,7 +105,9 @@ YAML::Node inNode;
 std::ofstream outFile;
 
 // Implement the function instead of including the original version by linking
-void script_set_constant_(const char *name, int64 value, const char *constant_name, bool isparameter, bool deprecated) {
+// Not inlined: it is called once per constant in script_constants.hpp, and
+// inlining all of those calls makes clang take minutes to compile this file
+__attribute__((noinline)) void script_set_constant_(const char *name, int64 value, const char *constant_name, bool isparameter, bool deprecated) {
 	constants[name] = value;
 }
 
